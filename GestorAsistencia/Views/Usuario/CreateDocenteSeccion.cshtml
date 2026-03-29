@@ -1,0 +1,85 @@
+﻿@model GestorAsistencia.Models.usuario.DocenteViewModel
+
+@{
+    ViewBag.Title = "Asignacion de Docentes en Secciones";
+}
+
+<h2>Asignar Docente en Sección</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NuevaInscripcion.idDocenteSeccion, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NuevaInscripcion.idDocenteSeccion, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", id = "idDocenteSeccion" } })
+                @Html.ValidationMessageFor(model => model.NuevaInscripcion.idDocenteSeccion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Docente</label>
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.SelectedDocenteId, Model.DocentesDisponibles, "-- Seleccione un Docente --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SelectedDocenteId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Sección de Materia</label>
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.SelectedSeccionMateriaId, Model.SeccionesDisponibles, "-- Seleccione una Sección --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SelectedSeccionMateriaId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10 mt-2">
+                <input type="submit" value="Inscribir" class="btn btn-primary" />
+                @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        // Script para actualizar automáticamente los campos ocultos cuando cambian los dropdowns
+        $(document).ready(function() {
+            $('#SelectedDocenteId').change(function() {
+                $('#NuevaInscripcion_idDocente').val($(this).val());
+            });
+
+            $('#SelectedSeccionMateriaId').change(function() {
+                $('#NuevaInscripcion_idSeccionMateria').val($(this).val());
+            });
+        });
+
+        // Script para rellenar de manera automatica el campo de estudiante seccion con 4 caracteres del carnet y la seccion de la materia
+        function actualizarIdDocenteSeccion() {
+            var idDocente = $('#SelectedDocenteId').val();
+            var seccionId = $('#SelectedSeccionMateriaId').val();
+
+            if (idDocente && seccionId) {
+                var idGenerado = idDocente + '_' + seccionId;
+                $('#idDocenteSeccion').val(idGenerado);
+            }
+        }
+
+        $(document).ready(function () {
+            $('#SelectedDocenteId, #SelectedSeccionMateriaId').change(function () {
+                actualizarIdDocenteSeccion();
+            });
+
+            // Llamada inicial por si ya hay valores seleccionados
+            actualizarIdDocenteSeccion();
+        });
+    </script>
+}

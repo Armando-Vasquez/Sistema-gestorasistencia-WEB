@@ -1,0 +1,135 @@
+﻿@model IEnumerable<GestorAsistencia.Models.estudiante.estudiante>
+
+@{
+    ViewBag.Title = "Listado de Estudiantes";
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="row mt-5">
+    <div class="col-md-12 mx-3">
+        <h2>Listado de Estudiantes</h2>
+    </div>
+</div>
+
+<div class="panel panel-primary">
+    <div class="panel-heading mx-3">
+        <h4 class="panel-title">Estudiantes Registrados</h4>
+    </div>
+    <div class="panel-body">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info">
+                No hay estudiantes para mostrar.
+            </div>
+        }
+        else
+        {
+            <div class="mx-4 mb-3">
+                <a href="@Url.Action("Create", "Estudiante")" class="btn btn-primary">
+                    <span class="glyphicon glyphicon-plus"></span> Crear Usuario
+                </a>
+                <a href="@Url.Action("CreateEstudianteSeccion", "Estudiante")" class="btn btn-success">
+                    <span class="glyphicon glyphicon-link"></span> Asignar Sección
+                </a>
+            </div>
+
+            <div class="m-4">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                        <tr class="row">
+                            <th class="col-md-1">Carnet</th>
+                            <th class="col-md-2">Nombre</th>
+                            <th class="col-md-2">Carrera</th>
+                            <th class="col-md-2">Email</th>
+                            <th class="col-md-1">Activo</th>
+                            <th class="col-md-3">Secciones</th>
+                            <th class="col-md-1">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in Model)
+                        {
+                            <tr class="row">
+                                <td class="col-md-1">@e.carnet</td>
+                                <td class="col-md-2">@e.nombre</td>
+                                <td class="col-md-2">@e.carrera</td>
+                                <td class="col-md-2">@e.email</td>
+                                <td class="col-md-1">@(e.activo ? "Sí" : "No")</td>
+                                <td class="col-md-3">
+                                    @if (e.Secciones != null && e.Secciones.Any())
+                                    {
+                                        <ul class="list-unstyled mb-0">
+                                            @foreach (var seccion in e.Secciones)
+                                            {
+                                                <li>@seccion.idSeccionMateria</li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No asignado</span>
+                                    }
+                                </td>
+                                <td class="col-md-1">
+                                    <a href="@Url.Action("Edit", new { id = e.carnet })" class="btn btn-primary btn-sm">
+                                        <span class="glyphicon glyphicon-edit"></span> Editar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Controles de paginación -->
+            <nav aria-label="Navegación de páginas">
+                <ul class="pagination justify-content-center">
+                    <!-- Botón "Anterior" -->
+                    <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })" aria-label="Anterior">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+
+                    <!-- Números de página -->
+                    @{
+                        int startPage = Math.Max(1, ViewBag.CurrentPage - 2);
+                        int endPage = Math.Min(ViewBag.TotalPages, startPage + 4);
+
+                        if (endPage - startPage < 4 && ViewBag.TotalPages > 4)
+                        {
+                            startPage = Math.Max(1, endPage - 4);
+                        }
+
+                        for (int i = startPage; i <= endPage; i++)
+                        {
+                            <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                            </li>
+                        }
+                    }
+
+                    <!-- Botón "Siguiente" -->
+                    <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })" aria-label="Siguiente">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Información de paginación -->
+            <div class="text-center mb-3">
+                <span class="text-muted">
+                    Mostrando página @ViewBag.CurrentPage de @ViewBag.TotalPages
+                </span>
+            </div>
+        }
+    </div>
+</div>

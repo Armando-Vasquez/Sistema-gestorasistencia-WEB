@@ -1,0 +1,78 @@
+﻿@model GestorAsistencia.Models.materiaViewModel
+
+@{
+    ViewBag.Title = "Gestión de Asistencia";
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="row mt-5">
+    <div class="col-md-12 mx-3 text-success">
+            <h3>Docente: @Session["nombreDocente"]</h3>
+    </div>
+</div>
+
+<div class="panel panel-primary">
+    <div class="panel-heading mx-3">
+        <h4 class="panel-title">Materias Asignadas</h4>
+    </div>
+    <div class="panel-body">
+        @if (Model.Materias == null || Model.Materias.Count == 0)
+        {
+            <div class="alert alert-info">
+                No hay materias asignadas para mostrar.
+            </div>
+        }
+        else
+        {
+            <div class="m-4">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                        <tr class="row">
+                            <th class="col-md-4">Materia</th>
+                            <th class="col-md-4">Sección</th>
+                            <th class="col-md-2">Horario</th>
+                            <th class="col-md-2">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var materia in Model.Materias)
+                        {
+                            if (materia.Secciones != null && materia.Secciones.Any())
+                            {
+                                foreach (var seccion in materia.Secciones)
+                                {
+                                    <tr class="row">
+                                        <td class="col-md-4">@materia.nombreMateria</td>
+                                        <td class="col-md-4">@seccion.idSeccionMateria</td>
+                                        <td class="col-md-2">@seccion.horario</td>
+                                        <td class="col-md-2">
+                                            <a href="@Url.Action("TomarAsistencia", "Asistencia", new { idSeccionMateria = seccion.idSeccionMateria })" class="btn btn-primary btn-sm">
+                                                <span class="glyphicon glyphicon-list"></span> Tomar Asistencia
+                                            </a>
+                                            <a href="@Url.Action("HistorialAsistencia", "Asistencia", new { id = seccion.idSeccionMateria })" class="btn btn-success btn-sm">
+                                                <span class="glyphicon glyphicon-calendar"></span> Ver Asistencia
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr class="row">
+                                    <td class="col-md-4">@materia.nombreMateria</td>
+                                    <td class="col-md-8" colspan="3"><em>No hay secciones disponibles para esta materia</em></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

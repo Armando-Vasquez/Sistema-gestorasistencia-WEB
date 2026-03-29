@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="GestorAsistenciaDataSet" targetNamespace="http://tempuri.org/GestorAsistenciaDataSet.xsd" xmlns:mstns="http://tempuri.org/GestorAsistenciaDataSet.xsd" xmlns="http://tempuri.org/GestorAsistenciaDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="GestorAsistenciaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="GestorAsistenciaConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.GestorAsistenciaConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_ReporteAsistenciaTableAdapter" GeneratorDataComponentClassName="vw_ReporteAsistenciaTableAdapter" Name="vw_ReporteAsistencia" UserDataComponentName="vw_ReporteAsistenciaTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="GestorAsistenciaConnectionString (Web.config)" DbObjectName="GestorAsistencia.dbo.vw_ReporteAsistencia" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT Nombre, Materia, Aula, Fecha, Asistencia, Comentario FROM dbo.vw_ReporteAsistencia</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Nombre" DataSetColumn="Nombre" />
+              <Mapping SourceColumn="Materia" DataSetColumn="Materia" />
+              <Mapping SourceColumn="Aula" DataSetColumn="Aula" />
+              <Mapping SourceColumn="Fecha" DataSetColumn="Fecha" />
+              <Mapping SourceColumn="Asistencia" DataSetColumn="Asistencia" />
+              <Mapping SourceColumn="Comentario" DataSetColumn="Comentario" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="GestorAsistenciaDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="GestorAsistenciaDataSet" msprop:Generator_DataSetName="GestorAsistenciaDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_ReporteAsistencia" msprop:Generator_RowEvHandlerName="vw_ReporteAsistenciaRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_ReporteAsistenciaRowDeleted" msprop:Generator_RowDeletingName="vw_ReporteAsistenciaRowDeleting" msprop:Generator_RowEvArgName="vw_ReporteAsistenciaRowChangeEvent" msprop:Generator_TablePropName="vw_ReporteAsistencia" msprop:Generator_RowChangedName="vw_ReporteAsistenciaRowChanged" msprop:Generator_RowChangingName="vw_ReporteAsistenciaRowChanging" msprop:Generator_TableClassName="vw_ReporteAsistenciaDataTable" msprop:Generator_RowClassName="vw_ReporteAsistenciaRow" msprop:Generator_TableVarName="tablevw_ReporteAsistencia" msprop:Generator_UserTableName="vw_ReporteAsistencia">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Nombre" msprop:Generator_ColumnPropNameInRow="Nombre" msprop:Generator_ColumnPropNameInTable="NombreColumn" msprop:Generator_ColumnVarNameInTable="columnNombre" msprop:Generator_UserColumnName="Nombre">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Materia" msprop:Generator_ColumnPropNameInRow="Materia" msprop:Generator_ColumnPropNameInTable="MateriaColumn" msprop:Generator_ColumnVarNameInTable="columnMateria" msprop:Generator_UserColumnName="Materia">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Aula" msprop:Generator_ColumnPropNameInRow="Aula" msprop:Generator_ColumnPropNameInTable="AulaColumn" msprop:Generator_ColumnVarNameInTable="columnAula" msprop:Generator_UserColumnName="Aula">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Fecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Asistencia" msprop:Generator_ColumnPropNameInRow="Asistencia" msprop:Generator_ColumnPropNameInTable="AsistenciaColumn" msprop:Generator_ColumnVarNameInTable="columnAsistencia" msprop:Generator_UserColumnName="Asistencia" type="xs:boolean" />
+              <xs:element name="Comentario" msprop:Generator_ColumnPropNameInRow="Comentario" msprop:Generator_ColumnPropNameInTable="ComentarioColumn" msprop:Generator_ColumnVarNameInTable="columnComentario" msprop:Generator_UserColumnName="Comentario" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

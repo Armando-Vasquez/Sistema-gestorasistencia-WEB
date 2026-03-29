@@ -1,0 +1,99 @@
+﻿@model GestorAsistencia.Models.materia.MateriaViewModel
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<h2>Crear Nueva Seccion</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NuevaSeccion.idSeccionMateria, "Código Seccion", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NuevaSeccion.idSeccionMateria, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.NuevaSeccion.idSeccionMateria, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SelectedMateriaId, "Materia", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.SelectedMateriaId,
+                    Model.MateriasDisponibles,
+                    "-- Seleccione una materia --",
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SelectedMateriaId, "", new { @class = "text-danger" })
+
+                <!-- Campo oculto para NuevaSeccion.idMateria que se actualizará con JavaScript -->
+                @Html.HiddenFor(model => model.NuevaSeccion.idMateria, new { id = "idMateria" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NuevaSeccion.idCiclo, "Ciclo Académico", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.NuevaSeccion.idCiclo,
+                    Model.CiclosAcademicos,
+                    "-- Seleccione un ciclo --",
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NuevaSeccion.idCiclo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NuevaSeccion.horario, "Horario", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.NuevaSeccion.horario,
+                    Model.NuevaSeccion.horarios,
+                    "-- Seleccione un horario --",
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NuevaSeccion.horario, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NuevaSeccion.aula, "Aula", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NuevaSeccion.aula, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: A-101" } })
+                @Html.ValidationMessageFor(model => model.NuevaSeccion.aula, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10 mt-2">
+                <input type="submit" value="Crear" class="btn btn-success model" />
+                @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            // Copiar el valor seleccionado del dropdown de materias al campo oculto idMateria
+            $("#SelectedMateriaId").change(function () {
+                var selectedValue = $(this).val();
+                $("#idMateria").val(selectedValue);
+            });
+
+            // Asegurar que el valor inicial se asigne si ya hay una selección
+            var initialValue = $("#SelectedMateriaId").val();
+            if (initialValue) {
+                $("#idMateria").val(initialValue);
+            }
+        });
+    </script>
+}

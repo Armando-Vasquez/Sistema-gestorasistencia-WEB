@@ -1,0 +1,99 @@
+﻿@model GestorAsistencia.Models.HistorialAsistenciaViewModel
+@{
+    ViewBag.Title = "Historial de Asistencia";
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading mx-3">
+        <div class="row mt-5">
+            <div class="col-md-8">
+                <h2 class="panel-title">Historial de Asistencias</h2>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="@Url.Action("Index", "Asistencia", new { id = Model.CodigoSeccion })" class="btn btn-secondary btn-sm">
+                    <span class="glyphicon glyphicon-arrow-left"></span> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        @if (!Model.RegistrosAsistencia.Any())
+        {
+            <div class="alert alert-info">
+                No hay registros de asistencia para mostrar.
+            </div>
+        }
+        else
+        {
+            <div class="row mb-3 mx-2 mt-3">
+                <div class="col-md-12">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">Detalles:</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <p><strong>Docente:</strong> @Model.NombreDocente</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p><strong>Materia:</strong> @Model.NombreMateria</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="mb-0"><strong>Sección:</strong> @Model.CodigoSeccion</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-4">
+
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                        <tr class="row">
+                            <th class="col-md-4">Alumno</th>
+                            <th class="col-md-2">Fecha de registro</th>
+                            <th class="col-md-3">Asistencia</th>
+                            <th class="col-md-3">Comentario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var registro in Model.RegistrosAsistencia)
+                        {
+                            <tr class="row">
+                                <td class="col-md-4">@registro.NombreAlumno</td>
+                                <td class="col-md-2">@registro.FechaRegistro</td>
+                                <td class="col-md-3 text-center">
+                                    @if (registro.Asistio)
+                                    {
+                                        <span class="badge bg-success">Presente</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Ausente</span>
+                                    }
+                                </td>
+                                <td class="col-md-3">@registro.Comentario</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <div class="text-end m-3">
+                    <a href="@Url.Action("ExportarHistorial", "Asistencia", new { id = Model.CodigoSeccion, formato = "PDF" })" class="btn btn-danger">
+                        <i class="glyphicon glyphicon-download-alt"></i> Exportar a PDF
+                    </a>
+                    <a href="@Url.Action("ExportarHistorial", "Asistencia", new { id = Model.CodigoSeccion, formato = "Excel" })" class="btn btn-success">
+                        <i class="glyphicon glyphicon-download-alt"></i> Exportar a Excel
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

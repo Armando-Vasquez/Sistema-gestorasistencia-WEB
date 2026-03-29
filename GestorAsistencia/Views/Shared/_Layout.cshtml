@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html class="h-100">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1 0 auto;
+        }
+
+        footer {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark px-3">
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                title="Alternar navegación" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse mx-4">
+
+            @if (@Session["idRol"] != null && @Session["idRol"].ToString() == "1")
+            {
+                @Html.ActionLink("Administración Académica", "Index", "Usuario", new { area = "" }, new { @class = "navbar-brand" })
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        @Html.ActionLink("Usuarios", "Index", "Usuario", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Estudiantes", "Index", "Estudiante", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Materias", "Index", "Materia", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+                </ul>
+
+            }
+            else
+            {
+
+                <span class="navbar-brand text-white">Gestor de Asistencias</span>
+            }
+            <div class="d-flex ms-auto">
+                @Html.ActionLink("Cerrar Sesión", "Index", "Auth", null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </nav>
+    <div class="content-wrapper">
+        <div class="row justify-content-center m-0">
+            <div class="col-md-10">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    <footer class="bg-light text-center py-3 mt-auto">
+        <p class="mb-0">&copy; @DateTime.Now.Year - Equipo Rocket S.A. de C.D.</p>
+    </footer>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

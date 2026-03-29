@@ -1,0 +1,99 @@
+﻿@model GestorAsistencia.Models.SeccionEstudiantesViewModel
+@{
+    ViewBag.Title = "Tomar Asistencia";
+    var fecha = Model.Fecha.ToString("yyyy-MM-dd");
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading mx-3">
+        <div class="row mt-5">
+            <div class="col-md-8">
+                <h2 class="panel-title">Tomar Asistencia</h2>
+            </div>
+            <div class="col-md-4 text-end">
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row mb-3 mx-2 mt-3">
+            <div class="col-md-12">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">Detalles:</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong>Fecha:</strong> @fecha</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Materia:</strong> @Model.NombreMateria</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p class="mb-0"><strong>Sección:</strong> @Model.SeccionCodigo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-4">
+            @using (Html.BeginForm("GuardarAsistencia", "Asistencia", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.IdSeccionMateria)
+                @Html.HiddenFor(m => m.Fecha)
+
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                        <tr class="row">
+                            <th class="col-md-5">Nombre del estudiante</th>
+                            <th class="col-md-3 text-center">¿Asistió?</th>
+                            <th class="col-md-4">Comentario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Estudiantes.Count; i++)
+                        {
+                            <tr class="row">
+                                <td class="col-md-5">
+                                    @Html.DisplayFor(m => m.Estudiantes[i].NombreEstudiante)
+                                    @Html.HiddenFor(m => m.Estudiantes[i].IdEstudianteSeccion)
+                                    @Html.HiddenFor(m => m.Estudiantes[i].NombreEstudiante)
+                                </td>
+                                <td class="col-md-3 text-center">
+                                    @Html.CheckBoxFor(m => m.Estudiantes[i].Asistencia, new { @class = "form-check-input" })
+                                </td>
+                                <td class="col-md-4">
+                                    @Html.TextBoxFor(m => m.Estudiantes[i].Comentario, new { @class = "form-control" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div class="text-end m-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save"></i> Guardar Asistencia
+                    </button>
+                    <a href="@Url.Action("Index", "Asistencia")" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Volver
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
